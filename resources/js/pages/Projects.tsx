@@ -1,5 +1,3 @@
-import { Head } from '@inertiajs/react';
-
 import { ArrowUpRightIcon } from '../components/SocialIcons';
 import { PROJECTS } from '../data/site';
 import SiteLayout from '../layouts/SiteLayout';
@@ -11,8 +9,6 @@ export default function Projects() {
 
     return (
         <SiteLayout>
-            <Head title="Projects" />
-
             <section className="pt-12 pb-16 sm:pt-16 sm:pb-20">
                 <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-12">
                     <header className="max-w-[46rem]">

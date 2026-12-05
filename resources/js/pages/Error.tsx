@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 
 import { ArrowLeftIcon } from '../components/SocialIcons';
 import SiteLayout from '../layouts/SiteLayout';
@@ -13,7 +13,6 @@ interface Props {
 export default function Error({ error }: Props) {
     return (
         <SiteLayout>
-            <Head title={`${error.status}`} />
             <section className="py-24 sm:py-32">
                 <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-12">
                     <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.04em] text-ink tabular-nums">

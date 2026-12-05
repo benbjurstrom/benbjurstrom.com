@@ -1,8 +1,12 @@
 import inertia from '@inertiajs/vite';
+import mdx from '@mdx-js/rollup';
 import tailwindcss from '@tailwindcss/vite';
 import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
+import rehypeSlug from 'rehype-slug';
+import remarkFrontmatter from 'remark-frontmatter';
+import remarkGfm from 'remark-gfm';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
@@ -14,7 +18,7 @@ export default defineConfig({
         printWidth: 120,
         tabWidth: 4,
         singleQuote: true,
-        ignorePatterns: ['**/*.md', 'resources/views/**'],
+        ignorePatterns: ['**/*.md', '**/*.mdx', 'resources/views/**'],
     },
     plugins: lazyPlugins(() => [
         laravel({
@@ -24,6 +28,14 @@ export default defineConfig({
             detectTls: false,
         }),
         inertia(),
+        {
+            enforce: 'pre' as const,
+            ...mdx({
+                providerImportSource: '@mdx-js/react',
+                remarkPlugins: [remarkFrontmatter, remarkGfm],
+                rehypePlugins: [rehypeSlug],
+            }),
+        },
         react(),
         tailwindcss(),
         wgslVitePlugin(),

@@ -1,5 +1,3 @@
-import { Head } from '@inertiajs/react';
-
 import { ArrowUpRightIcon, SocialIcon } from '../components/SocialIcons';
 import { SOCIAL_LINKS } from '../data/site';
 import SiteLayout from '../layouts/SiteLayout';
@@ -7,8 +5,6 @@ import SiteLayout from '../layouts/SiteLayout';
 export default function About() {
     return (
         <SiteLayout>
-            <Head title="About" />
-
             <section className="pt-12 pb-20 sm:pt-16 sm:pb-28">
                 <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-12">
                     <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">

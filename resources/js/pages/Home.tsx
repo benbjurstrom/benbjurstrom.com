@@ -1,8 +1,8 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 
 import { ArrowRightIcon, ArrowUpRightIcon } from '../components/SocialIcons';
-import { ARTICLES, PROJECTS, STUDIO_PHOTOS, USES_CATEGORIES } from '../data/site';
+import { type Article, PROJECTS, STUDIO_PHOTOS, USES_CATEGORIES } from '../data/site';
 import SiteLayout from '../layouts/SiteLayout';
 
 type WorkbenchTab = 'software' | 'opensource' | 'hardware';
@@ -13,12 +13,16 @@ const WORKBENCH_TABS: { id: WorkbenchTab; label: string }[] = [
     { id: 'hardware', label: 'Hardware' },
 ];
 
-export default function Home() {
+interface HomeProps {
+    articles: Article[];
+    articleCount: number;
+}
+
+export default function Home({ articles, articleCount }: HomeProps) {
     const [activePhotoId, setActivePhotoId] = useState<string>(STUDIO_PHOTOS[0].id);
     const [workbenchTab, setWorkbenchTab] = useState<WorkbenchTab>('software');
 
     const activePhoto = STUDIO_PHOTOS.find((photo) => photo.id === activePhotoId) ?? STUDIO_PHOTOS[0];
-    const recentArticles = ARTICLES.slice(0, 5);
     const flagshipProducts = PROJECTS.filter((project) => project.category === 'product').slice(0, 2);
     const secondaryShowcase = PROJECTS.filter((project) =>
         ['WebConcepts YouTube', 'EZRag', 'Pgvector Scout'].includes(project.name),
@@ -38,8 +42,6 @@ export default function Home() {
 
     return (
         <SiteLayout heroBleed>
-            <Head title="Laravel Developer" />
-
             {/* Opening hero bleeding seamlessly to y = 0 behind borderless header */}
             <section className="bg-gradient-to-b from-surface via-canvas to-canvas pt-24 pb-16 sm:pt-32 sm:pb-20">
                 <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-12">
@@ -124,13 +126,13 @@ export default function Home() {
                             href="/articles"
                             className="group inline-flex items-center gap-1.5 text-meta font-medium text-accent transition-colors duration-150 hover:text-accent-hover"
                         >
-                            <span>All {ARTICLES.length} articles</span>
+                            <span>All {articleCount} articles</span>
                             <ArrowRightIcon className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                         </Link>
                     </div>
 
                     <ol className="divide-y divide-rule border-y border-rule">
-                        {recentArticles.map((article) => (
+                        {articles.map((article) => (
                             <li key={article.slug}>
                                 <Link
                                     href={`/articles/${article.slug}`}
@@ -146,7 +148,7 @@ export default function Home() {
                                         <p className="mt-1.5 max-w-[60ch] text-body text-muted">{article.excerpt}</p>
                                     </div>
                                     <div className="flex items-center justify-between gap-3 text-meta text-muted tabular-nums md:col-span-2 md:justify-end">
-                                        <span>{article.readingTime}</span>
+                                        <span>{article.minutes} min read</span>
                                         <ArrowRightIcon className="size-4 text-muted transition-[transform,color] duration-150 group-hover:translate-x-1 group-hover:text-accent" />
                                     </div>
                                 </Link>

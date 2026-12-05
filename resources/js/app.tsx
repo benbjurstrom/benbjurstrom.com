@@ -1,8 +1,14 @@
 import '../css/app.css';
 import { createInertiaApp, router } from '@inertiajs/react';
 
+import ArticleLayout from './layouts/ArticleLayout';
+
 void createInertiaApp({
-    title: (title) => (title ? `${title} - Ben Bjurstrom` : 'Ben Bjurstrom'),
+    pages: {
+        path: './pages',
+        extension: ['.tsx', '.jsx', '.mdx'],
+    },
+    layout: (name) => (name.startsWith('Articles/') && name !== 'Articles/Index' ? ArticleLayout : null),
     serverHead: true,
     progress: {
         color: '#c2410c',

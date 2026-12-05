@@ -1,5 +1,3 @@
-import { Head } from '@inertiajs/react';
-
 import { ArrowUpRightIcon } from '../components/SocialIcons';
 import { USES_CATEGORIES } from '../data/site';
 import SiteLayout from '../layouts/SiteLayout';
@@ -7,8 +5,6 @@ import SiteLayout from '../layouts/SiteLayout';
 export default function Uses() {
     return (
         <SiteLayout>
-            <Head title="Uses" />
-
             <section className="pt-12 pb-20 sm:pt-16 sm:pb-28">
                 <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-12">
                     <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">

@@ -1,21 +1,21 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 
 import { ArrowRightIcon } from '../../components/SocialIcons';
-import { ARTICLES, type ArticleTopic } from '../../data/site';
+import type { Article, ArticleTopic } from '../../data/site';
 import SiteLayout from '../../layouts/SiteLayout';
 
 type TopicFilter = 'All' | ArticleTopic;
 
 const TOPIC_FILTERS: TopicFilter[] = ['All', 'Laravel', 'AI & Search', 'Creator'];
 
-export default function ArticlesIndex() {
+export default function ArticlesIndex({ articles }: { articles: Article[] }) {
     const [topic, setTopic] = useState<TopicFilter>('All');
     const [query, setQuery] = useState('');
 
     const filteredArticles = useMemo(() => {
         const normalized = query.trim().toLowerCase();
-        return ARTICLES.filter((article) => {
+        return articles.filter((article) => {
             const matchesTopic = topic === 'All' || article.topic === topic;
             const matchesQuery =
                 normalized.length === 0 ||
@@ -23,10 +23,10 @@ export default function ArticlesIndex() {
                 article.excerpt.toLowerCase().includes(normalized);
             return matchesTopic && matchesQuery;
         });
-    }, [topic, query]);
+    }, [articles, topic, query]);
 
     const groupedByYear = useMemo(() => {
-        const groups: { year: string; items: typeof ARTICLES }[] = [];
+        const groups: { year: number; items: Article[] }[] = [];
         for (const article of filteredArticles) {
             const existing = groups.find((group) => group.year === article.year);
             if (existing) {
@@ -40,8 +40,6 @@ export default function ArticlesIndex() {
 
     return (
         <SiteLayout>
-            <Head title="Articles" />
-
             <section className="pt-12 pb-20 sm:pt-16 sm:pb-28">
                 <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-12">
                     <header className="max-w-[44rem]">
@@ -134,7 +132,7 @@ export default function ArticlesIndex() {
 
                                                     <div className="mt-1 flex items-center justify-between gap-4 text-meta text-muted tabular-nums md:col-span-3 md:mt-0 md:justify-end">
                                                         <span>{article.date}</span>
-                                                        <span>{article.readingTime}</span>
+                                                        <span>{article.minutes} min read</span>
                                                         <ArrowRightIcon className="size-4 shrink-0 text-muted transition-[transform,color] duration-150 group-hover:translate-x-1 group-hover:text-accent" />
                                                     </div>
                                                 </Link>
