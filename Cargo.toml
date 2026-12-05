@@ -12,7 +12,7 @@ name = "app"
 [dependencies]
 laravel-rust = { version = "0.2", features = ["database-postgres", "redis", "sqs"] }
 mimalloc = "0.1"
-prezet = "0.1.0"
+prezet = "0.2"
 serde = { version = "1", features = ["derive"] }
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.

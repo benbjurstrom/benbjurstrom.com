@@ -3233,7 +3233,9 @@ dependencies = [
 
 [[package]]
 name = "prezet"
-version = "0.1.0"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d59242d2b7a21061cce0f7f092a1ee42a53ce57198d80d5ae71c3c5207e7f180"
 dependencies = [
  "laravel-rust",
  "markdown",
