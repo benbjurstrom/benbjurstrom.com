@@ -2,9 +2,10 @@ import '../css/app.css';
 import { createInertiaApp, router } from '@inertiajs/react';
 
 void createInertiaApp({
+    title: (title) => (title ? `${title} - Ben Bjurstrom` : 'Ben Bjurstrom'),
     serverHead: true,
     progress: {
-        color: '#F53003',
+        color: '#c2410c',
     },
 });
 

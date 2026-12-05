@@ -10,5 +10,106 @@
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Crisp gallery light + cool architectural stone + deep carbon ink + signal orange */
+    --color-canvas: #ffffff;
+    --color-surface: #f3f5f8;
+    --color-surface-strong: #e8ecf2;
+    --color-ink: #0e1116;
+    --color-ink-secondary: #374151;
+    --color-muted: #525c6a;
+    --color-rule: #e2e6ec;
+    --color-accent: #c2410c;
+    --color-accent-hover: #9a3412;
+
+    --color-dark-surface: #161b24;
+    --color-dark-rule: #252c38;
+    --color-dark-muted: #9aa4b2;
+    --color-dark-accent: #fb923c;
+
+    /* Strict 3-size body scale below H1 */
+    --text-section: 1.5rem;
+    --text-section--line-height: 1.25;
+    --text-section--letter-spacing: -0.025em;
+
+    --text-body: 1rem;
+    --text-body--line-height: 1.65;
+
+    --text-meta: 0.875rem;
+    --text-meta--line-height: 1.5;
+
+    --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+    }
+
+    body {
+        font-family: var(--font-sans);
+        font-size: var(--text-body);
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+    }
+
+    a,
+    button {
+        cursor: pointer;
+    }
+}
+
+@keyframes reveal-rise {
+    from {
+        opacity: 0.01;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-reveal {
+    animation: reveal-rise 480ms var(--ease-snappy) both;
+}
+
+.animate-reveal-delay-1 {
+    animation: reveal-rise 480ms var(--ease-snappy) 70ms both;
+}
+
+.animate-reveal-delay-2 {
+    animation: reveal-rise 480ms var(--ease-snappy) 140ms both;
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animate-reveal,
+    .animate-reveal-delay-1,
+    .animate-reveal-delay-2 {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }
