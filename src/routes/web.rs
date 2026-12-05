@@ -1,5 +1,4 @@
 use laravel::head::Head;
-use laravel::http::middleware::PreventRequestForgery;
 use laravel::prelude::*;
 
 use crate::http::handlers::{article_markdown, articles, home, llms, sitemap};
@@ -22,7 +21,7 @@ pub fn routes(route: &mut Router) {
     );
     route.permanent_redirect("/uses", "/");
 
-    route.fallback(article).without_middleware::<PreventRequestForgery>();
+    route.fallback(article);
 }
 
 /// Articles live at the site's root, so the fallback serves them once no file in `public` matched,
