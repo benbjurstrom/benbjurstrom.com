@@ -2,12 +2,13 @@ use laravel::head::Head;
 use laravel::http::middleware::PreventRequestForgery;
 use laravel::prelude::*;
 
-use crate::http::handlers::{article_markdown, articles, home, llms};
+use crate::http::handlers::{article_markdown, articles, home, llms, sitemap};
 
 pub fn routes(route: &mut Router) {
     route.get("/", home::show);
     route.get("/articles", articles::index);
     route.get("/llms.txt", llms::show);
+    route.get("/prezet_sitemap.xml", sitemap::show);
 
     route
         .inertia("/projects", "Projects")

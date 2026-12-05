@@ -1,7 +1,6 @@
 import inertia from '@inertiajs/vite';
 import mdx from '@mdx-js/rollup';
 import tailwindcss from '@tailwindcss/vite';
-import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import rehypeSlug from 'rehype-slug';
@@ -38,7 +37,6 @@ export default defineConfig({
         },
         react(),
         tailwindcss(),
-        wgslVitePlugin(),
     ]),
     server: {
         host: 'localhost',

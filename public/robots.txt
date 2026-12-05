@@ -5,3 +5,5 @@ Allow: /
 
 # AI agents: https://benbjurstrom.com/llms.txt lists every article, each with a
 # plain Markdown copy at the same URL ending in .md.
+
+Sitemap: https://benbjurstrom.com/prezet_sitemap.xml

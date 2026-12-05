@@ -88,6 +88,6 @@ async fn an_article_links_to_its_neighbors(app: Application) {
     app.get("/best-vibecoding-stack")
         .await
         .assert_inertia()
-        .equals("newer", serde_json::Value::Null)
+        .equals("newer", json!(null))
         .equals("older.slug", "ezrag-obsidian-plugin");
 }

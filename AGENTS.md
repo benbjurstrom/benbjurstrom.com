@@ -6,12 +6,9 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 
 - `src/app.rs` — Application configuration (`Application::configure()`), the Prezet collection, head defaults, routing, and middleware.
 - `src/content.rs` — Front matter types for Prezet MDX collections and the helpers that list them.
-- `src/routes/` — Route definitions (`web.rs`, `api.rs`, `channels.rs`).
+- `src/routes/web.rs` — Route definitions. Articles are served by the fallback route so files in `public/` win.
 - `src/http/handlers/` — Request handlers organized by resource.
 - `src/http/middleware/` — Application middleware (including `HandleInertiaRequests`).
-- `src/config/` — Application configuration structs.
-- `src/console/` — Console commands.
-- `src/events/` & `src/listeners/` — Application events and listeners.
 - `resources/js/pages/` — Inertia React page components. Articles are MDX files in `resources/js/pages/Articles/`.
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
 
