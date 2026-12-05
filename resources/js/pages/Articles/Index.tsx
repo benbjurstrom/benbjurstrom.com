@@ -118,7 +118,7 @@ export default function ArticlesIndex({ articles }: { articles: Article[] }) {
                                         {group.items.map((article) => (
                                             <li key={article.slug}>
                                                 <Link
-                                                    href={`/articles/${article.slug}`}
+                                                    href={`/${article.slug}`}
                                                     className="group grid grid-cols-1 gap-2 py-6 transition-colors duration-150 hover:bg-surface/60 sm:px-3 md:grid-cols-10 md:items-baseline md:gap-6"
                                                 >
                                                     <div className="md:col-span-7">

@@ -82,7 +82,7 @@ export default function ArticleLayout({ children }: { children: ReactNode }) {
                         >
                             <div>
                                 {newer && (
-                                    <Link href={`/articles/${newer.slug}`} className="group flex flex-col gap-1">
+                                    <Link href={`/${newer.slug}`} className="group flex flex-col gap-1">
                                         <span className="inline-flex items-center gap-1.5 text-meta text-muted">
                                             <ArrowLeftIcon className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5" />
                                             <span>Newer article</span>
@@ -96,7 +96,7 @@ export default function ArticleLayout({ children }: { children: ReactNode }) {
                             <div className="sm:text-right">
                                 {older && (
                                     <Link
-                                        href={`/articles/${older.slug}`}
+                                        href={`/${older.slug}`}
                                         className="group inline-flex flex-col gap-1 sm:items-end"
                                     >
                                         <span className="inline-flex items-center gap-1.5 text-meta text-muted">

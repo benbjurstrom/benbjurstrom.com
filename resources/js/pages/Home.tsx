@@ -2,16 +2,8 @@ import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 
 import { ArrowRightIcon, ArrowUpRightIcon } from '../components/SocialIcons';
-import { type Article, PROJECTS, STUDIO_PHOTOS, USES_CATEGORIES } from '../data/site';
+import { type Article, PROJECTS, STUDIO_PHOTOS } from '../data/site';
 import SiteLayout from '../layouts/SiteLayout';
-
-type WorkbenchTab = 'software' | 'opensource' | 'hardware';
-
-const WORKBENCH_TABS: { id: WorkbenchTab; label: string }[] = [
-    { id: 'software', label: 'Software' },
-    { id: 'opensource', label: 'Open source' },
-    { id: 'hardware', label: 'Hardware' },
-];
 
 interface HomeProps {
     articles: Article[];
@@ -20,25 +12,12 @@ interface HomeProps {
 
 export default function Home({ articles, articleCount }: HomeProps) {
     const [activePhotoId, setActivePhotoId] = useState<string>(STUDIO_PHOTOS[0].id);
-    const [workbenchTab, setWorkbenchTab] = useState<WorkbenchTab>('software');
 
     const activePhoto = STUDIO_PHOTOS.find((photo) => photo.id === activePhotoId) ?? STUDIO_PHOTOS[0];
     const flagshipProducts = PROJECTS.filter((project) => project.category === 'product').slice(0, 2);
     const secondaryShowcase = PROJECTS.filter((project) =>
         ['WebConcepts YouTube', 'EZRag', 'Pgvector Scout'].includes(project.name),
     );
-
-    const workbenchItems =
-        workbenchTab === 'software'
-            ? (USES_CATEGORIES.find((cat) => cat.id === 'development-tools')?.items ?? [])
-            : workbenchTab === 'hardware'
-              ? (USES_CATEGORIES.find((cat) => cat.id === 'workstation')?.items ?? [])
-              : PROJECTS.filter((project) => project.category === 'opensource').map((project) => ({
-                    name: project.name,
-                    description: project.description,
-                    href: project.href,
-                    domain: project.domain,
-                }));
 
     return (
         <SiteLayout heroBleed>
@@ -70,7 +49,7 @@ export default function Home({ articles, articleCount }: HomeProps) {
                                 href="/articles"
                                 className="group inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-body font-medium text-white transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent"
                             >
-                                <span>Read my articles</span>
+                                <span>My writing</span>
                                 <ArrowRightIcon className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
                             </Link>
                         </div>
@@ -135,7 +114,7 @@ export default function Home({ articles, articleCount }: HomeProps) {
                         {articles.map((article) => (
                             <li key={article.slug}>
                                 <Link
-                                    href={`/articles/${article.slug}`}
+                                    href={`/${article.slug}`}
                                     className="group grid grid-cols-1 gap-3 py-7 transition-colors duration-150 hover:bg-surface/60 sm:px-3 md:grid-cols-12 md:items-baseline md:gap-8"
                                 >
                                     <time className="text-meta text-muted tabular-nums md:col-span-2">
@@ -226,75 +205,6 @@ export default function Home({ articles, articleCount }: HomeProps) {
                             </li>
                         ))}
                     </ul>
-                </div>
-            </section>
-
-            {/* Interactive tools switcher on cool surface */}
-            <section className="bg-surface py-20 sm:py-24">
-                <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-12">
-                    <div className="flex flex-col gap-5 pb-10 sm:flex-row sm:items-center sm:justify-between">
-                        <h2 className="text-section font-semibold text-ink">Tools I use</h2>
-
-                        <div
-                            role="tablist"
-                            aria-label="Tool categories"
-                            className="inline-flex w-fit rounded-lg bg-surface-strong p-1"
-                        >
-                            {WORKBENCH_TABS.map((tab) => {
-                                const selected = workbenchTab === tab.id;
-                                return (
-                                    <button
-                                        key={tab.id}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={selected}
-                                        onClick={() => setWorkbenchTab(tab.id)}
-                                        className={`rounded-md px-3.5 py-1.5 text-meta font-medium transition-[background-color,color,box-shadow] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                                            selected ? 'bg-canvas text-ink shadow-xs' : 'text-muted hover:text-ink'
-                                        }`}
-                                    >
-                                        {tab.label}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    </div>
-
-                    <div
-                        role="tabpanel"
-                        className="grid grid-cols-1 gap-x-12 gap-y-8 border-t border-rule pt-8 md:grid-cols-2"
-                    >
-                        {workbenchItems.map((item) => (
-                            <a
-                                key={item.name}
-                                href={item.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group flex flex-col gap-1.5 border-b border-rule pb-7"
-                            >
-                                <div className="flex items-center justify-between gap-3">
-                                    <h3 className="text-body font-semibold text-ink transition-colors duration-150 group-hover:text-accent">
-                                        {item.name}
-                                    </h3>
-                                    <ArrowUpRightIcon className="size-4 shrink-0 text-muted transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-                                </div>
-                                <p className="max-w-[54ch] text-body text-muted">{item.description}</p>
-                                <span className="mt-1 text-meta text-muted">{item.domain}</span>
-                            </a>
-                        ))}
-                    </div>
-
-                    <div className="mt-8 flex items-center justify-between">
-                        <Link
-                            href={workbenchTab === 'opensource' ? '/projects' : '/uses'}
-                            className="group inline-flex items-center gap-1.5 text-meta font-medium text-accent transition-colors duration-150 hover:text-accent-hover"
-                        >
-                            <span>
-                                {workbenchTab === 'opensource' ? 'See all open-source repos' : 'See everything I use'}
-                            </span>
-                            <ArrowRightIcon className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-                        </Link>
-                    </div>
                 </div>
             </section>
         </SiteLayout>

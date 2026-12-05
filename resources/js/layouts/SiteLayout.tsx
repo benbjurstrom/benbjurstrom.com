@@ -13,7 +13,6 @@ const NAV_ITEMS = [
     { label: 'Articles', href: '/articles' },
     { label: 'Projects', href: '/projects' },
     { label: 'About', href: '/about' },
-    { label: 'Uses', href: '/uses' },
 ];
 
 export default function SiteLayout({ children, heroBleed = false }: SiteLayoutProps) {
@@ -23,7 +22,7 @@ export default function SiteLayout({ children, heroBleed = false }: SiteLayoutPr
 
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 12);
+            setScrolled(window.scrollY > 8 || document.documentElement.scrollTop > 8);
         };
 
         handleScroll();
@@ -45,8 +44,8 @@ export default function SiteLayout({ children, heroBleed = false }: SiteLayoutPr
     return (
         <div className="flex min-h-screen flex-col bg-canvas text-ink">
             <header
-                className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    headerElevated ? 'border-rule bg-canvas/92 backdrop-blur-md' : 'border-transparent bg-transparent'
+                className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-100 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    headerElevated ? 'border-rule bg-canvas/95 backdrop-blur-md' : 'border-transparent bg-transparent'
                 }`}
             >
                 <div className="mx-auto flex h-16 max-w-[76rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">

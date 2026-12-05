@@ -1,0 +1,7 @@
+# Everyone is welcome here: search engines, AI agents, and the crawlers that train
+# and ground language models. Nothing on this site is off limits.
+User-agent: *
+Allow: /
+
+# AI agents: https://benbjurstrom.com/llms.txt lists every article, each with a
+# plain Markdown copy at the same URL ending in .md.

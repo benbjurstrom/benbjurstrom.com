@@ -3,8 +3,12 @@ use std::cmp::Reverse;
 use laravel::head::schema::{BlogPosting, Person};
 use laravel::head::{Head, OgImage, OgType};
 use laravel::time::civil::Date;
+use laravel::url;
 use prezet::Entry;
 use serde::{Deserialize, Serialize};
+
+/// The site-wide social image, for articles without their own...
+const DEFAULT_IMAGE: &str = "/ogimage.png";
 
 /// The front matter of an article in `resources/js/pages/Articles`.
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -62,25 +66,28 @@ impl From<&Entry<Article>> for ArticleSummary {
 
 impl From<&Article> for Head {
     fn from(article: &Article) -> Self {
+        let image = article.image.as_deref().unwrap_or(DEFAULT_IMAGE);
+
         let mut posting = BlogPosting::new()
             .headline(&article.title)
             .description(&article.excerpt)
-            .author(Person::new().name("Ben Bjurstrom").url("https://benbjurstrom.com"));
+            .image(url::to(image))
+            .author(
+                Person::new()
+                    .name("Ben Bjurstrom")
+                    .url("https://benbjurstrom.com")
+                    .image(url::to("/images/benbjurstrom.webp")),
+            );
 
         if let Ok(published) = article.date.in_tz("UTC") {
             posting = posting.date_published(published.timestamp());
         }
 
-        let mut head = Head::new()
+        Head::new()
             .title(&article.title)
             .description(&article.excerpt)
-            .og_type(OgType::Article);
-
-        if let Some(image) = &article.image {
-            head = head.og_image(OgImage::new(image));
-            posting = posting.image(image);
-        }
-
-        head.schema(posting)
+            .og_type(OgType::Article)
+            .og_image(OgImage::new(image))
+            .schema(posting)
     }
 }

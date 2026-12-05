@@ -45,17 +45,6 @@ export type Project = {
     category: 'product' | 'opensource' | 'video';
 };
 
-export type UsesCategory = {
-    id: string;
-    name: string;
-    items: {
-        name: string;
-        description: string;
-        href: string;
-        domain: string;
-    }[];
-};
-
 export const SOCIAL_LINKS: SocialLink[] = [
     {
         name: 'X',
@@ -219,94 +208,5 @@ export const PROJECTS: Project[] = [
         domain: 'youtube.com/c/benbjurstrom',
         logo: '/images/favicon.svg',
         category: 'video',
-    },
-];
-
-export const USES_CATEGORIES: UsesCategory[] = [
-    {
-        id: 'workstation',
-        name: 'Workstation',
-        items: [
-            {
-                name: '14" MacBook Pro, M1 Max, 64GB RAM (2021)',
-                description:
-                    "This is the best computer I've ever owned. It's fast, has great battery life, and is super portable. I'm not sure what else I could ask for in a laptop.",
-                href: 'https://www.apple.com/macbook-pro',
-                domain: 'apple.com/macbook-pro',
-            },
-            {
-                name: 'Apple Studio Display (5K, 27")',
-                description:
-                    "I use two of these as my main monitors. They're super sharp and the built-in webcam is great for video calls.",
-                href: 'https://www.apple.com/studio-display/',
-                domain: 'apple.com/studio-display',
-            },
-            {
-                name: 'Keychron Wired V1 Knob',
-                description:
-                    "I've tried a lot of mechanical keyboards and this is the one I keep coming back to. The knob is great for controlling volume.",
-                href: 'https://amzn.to/3AmzGLt',
-                domain: 'amzn.to/3AmzGLt',
-            },
-            {
-                name: 'Logitech MX Master 3S',
-                description:
-                    "The S stands for Silent and it's a game changer. I can't believe how much quieter this is than the previous version.",
-                href: 'https://amzn.to/4dg1wra',
-                domain: 'amzn.to/4dg1wra',
-            },
-        ],
-    },
-    {
-        id: 'development-tools',
-        name: 'Development tools',
-        items: [
-            {
-                name: 'PhpStorm w/ Laravel Idea',
-                description:
-                    'My go-to IDE for PHP development. Great support for Laravel and tons of features that make life easier.',
-                href: 'https://www.jetbrains.com/phpstorm/laravel',
-                domain: 'jetbrains.com/phpstorm',
-            },
-            {
-                name: 'Tower',
-                description: 'I use Tower for all of my Git needs. Great UI and makes it easy to manage repositories.',
-                href: 'https://www.git-tower.com/',
-                domain: 'git-tower.com',
-            },
-            {
-                name: 'TablePlus',
-                description:
-                    "I've tried a lot of database clients and this is the one I keep coming back to. It's fast, has a great UI, and supports every database I use.",
-                href: 'https://tableplus.com/',
-                domain: 'tableplus.com',
-            },
-        ],
-    },
-    {
-        id: 'stack-and-workflow',
-        name: 'Stack',
-        items: [
-            {
-                name: 'Laravel, Inertia, React, and Tailwind CSS',
-                description:
-                    'My default stack for web apps. Laravel handles the backend and React handles the UI without maintaining a separate API.',
-                href: 'https://inertiajs.com/',
-                domain: 'inertiajs.com',
-            },
-            {
-                name: 'Laravel Herd and Laravel Cloud',
-                description:
-                    'Herd handles local PHP without messing with Docker, and Laravel Cloud runs the app, database, cache, and queues in one place.',
-                href: 'https://cloud.laravel.com/',
-                domain: 'cloud.laravel.com',
-            },
-            {
-                name: 'Obsidian',
-                description: 'Where I keep my notes and draft articles in plain Markdown files.',
-                href: 'https://obsidian.md/',
-                domain: 'obsidian.md',
-            },
-        ],
     },
 ];

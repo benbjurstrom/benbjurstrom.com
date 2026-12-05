@@ -4,22 +4,23 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 
 ## Project Layout
 
-- `src/app.rs` — Application configuration (`Application::configure()`), migrations, auth, routing, and middleware.
+- `src/app.rs` — Application configuration (`Application::configure()`), the Prezet collection, head defaults, routing, and middleware.
+- `src/content.rs` — Front matter types for Prezet MDX collections and the helpers that list them.
 - `src/routes/` — Route definitions (`web.rs`, `api.rs`, `channels.rs`).
 - `src/http/handlers/` — Request handlers organized by resource.
 - `src/http/middleware/` — Application middleware (including `HandleInertiaRequests`).
-- `src/models/` — Database models and factories.
 - `src/config/` — Application configuration structs.
 - `src/console/` — Console commands.
 - `src/events/` & `src/listeners/` — Application events and listeners.
-- `database/migrations/` — SQL migrations.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/js/pages/` — Inertia React page components. Articles are MDX files in `resources/js/pages/Articles/`.
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
+
+This application has no database: sessions use the `cookie` driver, the cache is in `memory`, and the queue is `sync`. Don't add migrations or models without asking.
 
 ## Commands
 
 - Run tests: `cargo test` (filter by name, e.g. `cargo test posts`)
-- Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `cargo run -- <command>` if the `laravel` CLI is not installed
+- Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`), or `cargo run -- <command>` if the `laravel` CLI is not installed
 - Lint Rust: `cargo clippy --all-targets`
 - Format Rust: `cargo fmt`
 - Typecheck frontend: `npm run types:check`

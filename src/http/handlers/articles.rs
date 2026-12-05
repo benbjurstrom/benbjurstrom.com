@@ -1,6 +1,7 @@
-use laravel::head::{self, Head};
+use laravel::head::{self, Head, Link};
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
+use laravel::url;
 
 use crate::content::{self, ArticleSummary};
 
@@ -16,7 +17,7 @@ pub async fn index() -> laravel::Result<Page> {
     Ok(inertia::render("Articles/Index", props! { articles }))
 }
 
-pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
+pub async fn show(slug: &str) -> laravel::Result<Page> {
     let articles = content::articles().await?;
     let position = articles.iter().position(|article| article.slug == slug).or_abort(404)?;
     let article = &articles[position];
@@ -27,6 +28,9 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
     let older = articles.get(position + 1).map(ArticleSummary::from);
 
     head::merge(&article.front);
+    head::merge(
+        Head::new().link(Link::new("alternate", url::to(&format!("/{slug}.md"))).attr("type", "text/markdown")),
+    );
 
     Ok(inertia::render(
         &article.component,

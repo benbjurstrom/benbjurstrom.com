@@ -1,10 +1,11 @@
 use app::content::{self, Article};
 use laravel::testing::prelude::*;
+use laravel::url;
 
 #[laravel::test]
 async fn every_article_renders_its_own_mdx_page(app: Application) {
     for article in content::articles().await.unwrap() {
-        let response = app.get(format!("/articles/{}", article.slug)).await;
+        let response = app.get(format!("/{}", article.slug)).await;
 
         response
             .assert_head()
@@ -19,8 +20,17 @@ async fn every_article_renders_its_own_mdx_page(app: Application) {
 }
 
 #[laravel::test]
+async fn an_article_without_its_own_image_shares_the_site_image(app: Application) {
+    app.get("/prezet")
+        .await
+        .assert_head()
+        .meta("og:url", &url::to("/prezet"))
+        .meta("og:image", &url::to("/ogimage.png"));
+}
+
+#[laravel::test]
 async fn an_unknown_article_is_not_found(app: Application) {
-    app.get("/articles/not-an-article").await.assert_not_found();
+    app.get("/not-an-article").await.assert_not_found();
 }
 
 #[laravel::test]
@@ -69,13 +79,13 @@ async fn the_home_page_shows_the_five_newest_articles(app: Application) {
 
 #[laravel::test]
 async fn an_article_links_to_its_neighbors(app: Application) {
-    app.get("/articles/ezrag-obsidian-plugin")
+    app.get("/ezrag-obsidian-plugin")
         .await
         .assert_inertia()
         .equals("newer.slug", "best-vibecoding-stack")
         .equals("older.slug", "passwordless-authentication");
 
-    app.get("/articles/best-vibecoding-stack")
+    app.get("/best-vibecoding-stack")
         .await
         .assert_inertia()
         .equals("newer", serde_json::Value::Null)
