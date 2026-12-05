@@ -44,3 +44,4 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
+- `laravel-cloud-edge-caching` — Keeping every page cacheable on Laravel Cloud's edge (no cookies, edge-only `Cache-Control`, Inertia page data at `?_inertia=<version>`) so the scale-to-zero app stays asleep. Load before touching middleware, sessions, cookies, cache headers, or Inertia requests.

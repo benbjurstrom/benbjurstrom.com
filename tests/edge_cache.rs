@@ -70,10 +70,21 @@ async fn page_data_at_the_pages_own_url_never_reaches_the_edge(app: Application)
 }
 
 #[laravel::test]
-async fn a_missing_page_is_not_marked_cacheable(app: Application) {
-    app.get("/not-an-article")
+async fn a_missing_page_is_cached_so_repeat_probes_stay_at_the_edge(app: Application) {
+    for path in ["/not-an-article", "/config.json"] {
+        app.get(path)
+            .await
+            .assert_not_found()
+            .assert_header("cache-control", EDGE_ONLY)
+            .assert_header_missing("set-cookie");
+    }
+}
+
+#[laravel::test]
+async fn public_files_are_left_to_the_edges_own_rules(app: Application) {
+    app.get("/favicon.ico")
         .await
-        .assert_not_found()
+        .assert_ok()
         .assert_header_missing("cache-control");
 }
 

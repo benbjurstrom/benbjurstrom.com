@@ -1,9 +1,8 @@
 use laravel::cookie::EncryptCookies;
 use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, OgImage, OgType, TwitterCard};
-use laravel::http::middleware::{CacheHeaders, PreventRequestForgery};
+use laravel::http::middleware::PreventRequestForgery;
 use laravel::session::StartSession;
-use laravel::time::ToSpan;
 use laravel::{Application, inertia};
 
 use crate::content::Article;
@@ -33,23 +32,16 @@ pub fn configure() -> ApplicationBuilder {
             routing.web(routes::web::routes).health("/up");
         })
         .with_middleware(|middleware, _| {
-            // Every page is the same for every visitor, so nothing sets a cookie and the edge
-            // may serve a page until the next deploy purges it. Browsers always revalidate...
+            // Every page is the same for every visitor, so nothing sets a cookie and the edge can
+            // serve each one without waking the app...
             middleware
                 .remove::<EncryptCookies>()
                 .remove::<StartSession>()
                 .remove::<PreventRequestForgery>();
 
             middleware.web(|web| {
-                web.append(
-                    CacheHeaders::new()
-                        .public()
-                        .max_age(0.seconds())
-                        .must_revalidate()
-                        .s_maxage(30.days()),
-                )
-                .append(edge_cacheable)
-                .append(inertia::middleware(HandleInertiaRequests))
+                web.append(edge_cacheable)
+                    .append(inertia::middleware(HandleInertiaRequests))
                 .append(open_graph_url);
             });
         })

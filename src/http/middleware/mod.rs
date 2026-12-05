@@ -1,7 +1,7 @@
 mod handle_inertia_requests;
 
 use laravel::axum::extract::OriginalUri;
-use laravel::axum::http::Uri;
+use laravel::axum::http::{Method, Uri};
 use laravel::head::{self, Head};
 use laravel::http::{HeaderValue, Next, middleware};
 use laravel::prelude::*;
@@ -17,11 +17,16 @@ pub async fn open_graph_url(request: Request, next: Next) -> Response {
     next.run(request).await
 }
 
+/// The edge keeps a response until the next deploy purges it, and browsers always revalidate...
+const EDGE_ONLY: &str = "public, must-revalidate, max-age=0, s-maxage=2592000";
+
 /// Lets the edge cache by URL alone. Inertia asks for page data at `?_inertia=<asset version>`, so it's
-/// cached apart from the HTML page; page data asked for any other way must never reach the edge...
+/// cached apart from the HTML page; page data asked for any other way must never reach the edge.
+/// Missing pages are cached too, so a bot probing the same path again doesn't wake the app...
 #[middleware]
 pub async fn edge_cacheable(request: Request, next: Next) -> Response {
     let (request, is_page_data_url) = without_inertia_param(request);
+    let is_read = matches!(*request.method(), Method::GET | Method::HEAD);
     let uncacheable = request.header("x-inertia-partial-component").is_some()
         || (!is_page_data_url && request.header("x-inertia").is_some());
 
@@ -31,8 +36,20 @@ pub async fn edge_cacheable(request: Request, next: Next) -> Response {
         response
             .headers_mut()
             .insert("cache-control", HeaderValue::from_static("private, no-store"));
-    } else {
-        without_inertia_vary(&mut response);
+
+        return response;
+    }
+
+    without_inertia_vary(&mut response);
+
+    let status = response.status();
+    if is_read
+        && (status.is_success() || status == StatusCode::NOT_FOUND)
+        && !response.headers().contains_key("cache-control")
+    {
+        response
+            .headers_mut()
+            .insert("cache-control", HeaderValue::from_static(EDGE_ONLY));
     }
 
     response
